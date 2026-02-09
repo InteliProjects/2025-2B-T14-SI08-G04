@@ -1,0 +1,32 @@
+minio
+pandas
+pyarrow
+PyMuPDF
+pdf2image
+pytesseract
+openpyxl
+xlrd
+requests
+python-dotenv
+openai 
+langchain
+timestamp
+
+# Frontend (Streamlit)
+streamlit
+plotly
+clickhouse-connect
+
+pdf2image
+python-dotenv
+google-generativeai
+sqlalchemy
+clickhouse-sqlalchemy
+Pillow
+
+# Testes / Coverage
+pytest
+pytest-cov
+
+# Observability / Metrics
+prometheus-client

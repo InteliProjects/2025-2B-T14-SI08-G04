@@ -1,0 +1,6 @@
+streamlit
+clickhouse-connect
+pandas
+plotly
+altair
+streamlit-extras

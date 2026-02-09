@@ -1,0 +1,54 @@
+x-airflow-common: &airflow-common
+  image: apache/airflow:2.9.1
+  environment:
+    # Executor simples para laboratório
+    AIRFLOW__CORE__EXECUTOR: SequentialExecutor
+    AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+    AIRFLOW__API__AUTH_BACKENDS: "airflow.api.auth.backend.basic_auth"
+
+    # Banco de metadados usando SQLite dentro de /opt/airflow
+    AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: "sqlite:////opt/airflow/airflow.db"
+
+    AIRFLOW__CORE__FERNET_KEY: ""
+
+    # Instala as dependências do seu DataAPP dentro do container
+    _PIP_ADDITIONAL_REQUIREMENTS: >
+      sqlalchemy<2.0
+      minio pandas pyarrow pymupdf pdf2image pytesseract
+      openpyxl xlrd requests python-dotenv openai langchain timestamp
+      google-generativeai clickhouse-sqlalchemy Pillow
+
+    # Caminho do projeto montado no container
+    PROJECT_ROOT: "/opt/project"
+
+    # ========== Observability ==========
+    # Airflow -> StatsD (UDP). Prometheus scrapes the statsd-exporter at :9102
+    AIRFLOW__METRICS__STATSD_ON: "true"
+    AIRFLOW__METRICS__STATSD_HOST: "${STATSD_HOST:-statsd-exporter}"
+    AIRFLOW__METRICS__STATSD_PORT: "${STATSD_PORT:-9125}"
+    AIRFLOW__METRICS__STATSD_PREFIX: "airflow"
+
+    # Custom pipeline metrics -> Pushgateway (optional)
+    PUSHGATEWAY_URL: ${PUSHGATEWAY_URL:-}
+
+  volumes:
+    - ./airflow:/opt/airflow
+    - ./:/opt/project
+
+  env_file:
+    - .env
+
+  user: "${AIRFLOW_UID:-50000}:${AIRFLOW_GID:-0}"
+
+services:
+  airflow-webserver:
+    <<: *airflow-common
+    container_name: airflow-webserver
+    command: webserver
+    ports:
+      - "8080:8080"
+
+  airflow-scheduler:
+    <<: *airflow-common
+    container_name: airflow-scheduler
+    command: scheduler

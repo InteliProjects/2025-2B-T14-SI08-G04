@@ -1,0 +1,37 @@
+.venv
+data
+.xlt
+.xlsx
+.pdf
+.env
+venv
+/memory_banks
+/__pycache__/
+
+venv
+
+# Python bytecode / cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Test / tooling caches (optional but common)
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Coverage artifacts
+.coverage
+coverage.xml
+htmlcov/
+
+# Packaging/build artifacts
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Airflow local state/logs (generated)
+airflow/airflow.db
+airflow/logs/
+airflow/**/__pycache__/

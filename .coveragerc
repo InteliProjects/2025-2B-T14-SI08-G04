@@ -1,0 +1,18 @@
+[run]
+branch = False
+source =
+    src
+omit =
+    src/json_extractor_output/*
+    src/notebooks/*
+    src/extract/extract.py
+    src/transform/transform.py
+    src/load/load.py
+
+[report]
+show_missing = True
+skip_covered = False
+exclude_lines =
+    pragma: no cover
+    if __name__ == .__main__.:
+    raise NotImplementedError

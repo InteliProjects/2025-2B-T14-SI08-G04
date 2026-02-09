@@ -1,0 +1,9 @@
+# Convenience compose that brings up:
+# - Airflow (scheduler + webserver)
+# - Observability stack (Prometheus + Grafana + Pushgateway + statsd-exporter)
+#
+# Usage:
+#   docker compose -f docker-compose-airflow.yml -f docker-compose-observability.yml up
+#
+# This file exists just to document the recommended combo.
+version: "3.8"

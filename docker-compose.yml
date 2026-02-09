@@ -1,0 +1,16 @@
+services:
+  dataapp-app:
+    build: .
+    container_name: dataapp-app
+    env_file:
+      - .env
+    environment:
+      # Dentro do container, o caminho de saída vira /app/data
+      DOWNLOAD_OUTPUT_DIR: /app/data
+      # Optional observability (Prometheus Pushgateway)
+      PUSHGATEWAY_URL: ${PUSHGATEWAY_URL:-}
+      DATAAPP_ORCHESTRATION: ${DATAAPP_ORCHESTRATION:-docker}
+    volumes:
+      - ./data:/app/data
+    command: ["dataapp-cli"]
+    restart: "no"

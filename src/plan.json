@@ -1,0 +1,181 @@
+{
+  "plan": [
+    {
+      "document_type": "CADESP",
+      "target_table": "doc_cadesp",
+      "file_format": "PDF_Text_Image",
+      "entities_to_extract": [
+        { "field_name": "cnpj", "description": "CNPJ da empresa. Identificador mestre único." },
+        { "field_name": "razao_social", "description": "Razão social registrada oficialmente." },
+        { "field_name": "nome_fantasia", "description": "Nome comercial utilizado pela empresa." },
+        { "field_name": "inscricao_estadual", "description": "Inscrição Estadual (IE) da empresa." },
+
+        { "field_name": "status_cadastral", "description": "Situação cadastral da empresa (Ativa/Inativa)." },
+        { "field_name": "status_fiscal", "description": "Ocorrência fiscal registrada no CADESP." },
+
+        { "field_name": "regime_apuracao", "description": "Regime de apuração: RPA, Simples Nacional, etc." },
+        { "field_name": "data_credenciamento", "description": "Data de credenciamento ou início das atividades." },
+
+        { "field_name": "cnae_principal", "description": "CNAE principal da empresa." },
+        { "field_name": "natureza_juridica", "description": "Natureza jurídica (ex: Sociedade Limitada)." },
+
+        { "field_name": "cep", "description": "CEP do endereço cadastrado." },
+        { "field_name": "logradouro", "description": "Logradouro (rua/avenida)." },
+        { "field_name": "numero_logradouro", "description": "Número do imóvel no logradouro." }
+      ]
+    },
+
+    {
+      "document_type": "CTM",
+      "target_table": "doc_ctm",
+      "file_format": "PDF_Text_Image",
+      "entities_to_extract": [
+        { "field_name": "tipo_certidao", "description": "Tipo da certidão municipal (ex: Negativa, Positiva com efeito de negativa)." },
+        { "field_name": "municipio", "description": "Município emissor da certidão." },
+
+        { "field_name": "razao_social", "description": "Razão social da empresa contribuinte." },
+        { "field_name": "cnpj", "description": "CNPJ completo da empresa." },
+        { "field_name": "inscricao_municipal", "description": "Inscrição municipal/CCM da empresa." },
+        { "field_name": "endereco", "description": "Endereço cadastrado no município." },
+
+        { "field_name": "status_fiscal", "description": "Situação fiscal no âmbito municipal." },
+        { "field_name": "tributos_abrangidos", "description": "Tributos cobertos pela certidão (ISS, TFE, etc.)." },
+
+        { "field_name": "data_emissao", "description": "Data de emissão da certidão." },
+        { "field_name": "hora_emissao", "description": "Horário exato da emissão." },
+        { "field_name": "data_validade", "description": "Data de validade/expiração da certidão." },
+
+        { "field_name": "codigo_autenticidade", "description": "Código de autenticação para verificação." },
+
+        { "field_name": "atividade_economica", "description": "Atividade econômica municipal registrada." },
+        { "field_name": "inicio_atividade", "description": "Data de início da atividade no município." },
+
+        { "field_name": "observacoes", "description": "Observações, ressalvas ou cláusulas complementares." },
+        { "field_name": "url_verificacao", "description": "URL oficial de verificação da autenticidade." }
+      ]
+    },
+
+    {
+      "document_type": "Cert. Débitos não inscritos ICMS",
+      "target_table": "doc_cert_debitos_icms",
+      "file_format": "PDF_Text_Image",
+      "entities_to_extract": [
+        { "field_name": "cnpj", "description": "CNPJ da empresa. Relaciona-se ao CADESP." },
+        { "field_name": "razao_social", "description": "Razão social da empresa." },
+
+        { "field_name": "numero_certidao", "description": "Número identificador da certidão." },
+        { "field_name": "data_emissao", "description": "Data de emissão da certidão." },
+        { "field_name": "data_validade", "description": "Data de validade da certidão." },
+
+        { "field_name": "status_fiscal", "description": "Situação da certidão (ex: Não constam débitos)." }
+      ]
+    },
+
+    {
+      "document_type": "CRC",
+      "target_table": "doc_crc",
+      "file_format": "PDF_Text_Image",
+      "entities_to_extract": [
+        { "field_name": "nome_profissional", "description": "Nome completo do contador/técnico." },
+        { "field_name": "cpf", "description": "CPF do profissional." },
+        { "field_name": "categoria_profissional", "description": "Categoria no CRC (Contador ou Técnico)." },
+
+        { "field_name": "numero_registro_crc", "description": "Número de registro do profissional no CRC." },
+        { "field_name": "numero_certidao", "description": "Número da certidão emitida pelo CRC." },
+
+        { "field_name": "status_profissional", "description": "Situação de habilitação do profissional." },
+        { "field_name": "data_emissao", "description": "Data e hora da emissão da certidão." },
+        { "field_name": "data_validade", "description": "Validade da certidão." },
+
+        { "field_name": "codigo_autenticidade", "description": "Código de verificação de autenticidade." },
+        { "field_name": "url_verificacao", "description": "URL de verificação no site do CRC." },
+
+        { "field_name": "orgao_emissor", "description": "Órgão responsável pela emissão da certidão." }
+      ]
+    },
+
+    {
+      "document_type": "Certidão de casamento",
+      "target_table": "doc_certidao_casamento",
+      "file_format": "PDF_Text_Image",
+      "entities_to_extract": [
+        { "field_name": "cartorio", "description": "Nome oficial do cartório emissor." },
+        { "field_name": "matricula_certidao", "description": "Matrícula única do registro de casamento." },
+
+        { "field_name": "data_casamento", "description": "Data em que o casamento foi realizado." },
+        { "field_name": "regime_bens", "description": "Regime de bens adotado no casamento." },
+
+        { "field_name": "nome_conjuge_1", "description": "Nome do primeiro cônjuge." },
+        { "field_name": "nome_conjuge_2", "description": "Nome do segundo cônjuge." },
+
+        { "field_name": "nome_mae_conjuge_1", "description": "Nome da mãe do primeiro cônjuge." },
+        { "field_name": "nome_pai_conjuge_1", "description": "Nome do pai do primeiro cônjuge." },
+
+        { "field_name": "nome_mae_conjuge_2", "description": "Nome da mãe do segundo cônjuge." },
+        { "field_name": "nome_pai_conjuge_2", "description": "Nome do pai do segundo cônjuge." },
+
+        { "field_name": "averbacoes", "description": "Averbações como divórcio, separação ou óbito." },
+
+        { "field_name": "data_emissao", "description": "Data de emissão da certidão." },
+        { "field_name": "codigo_verificacao", "description": "Código de verificação da autenticidade." }
+      ]
+    },
+
+    {
+      "document_type": "Recibo SPED Fiscal",
+      "target_table": "doc_recibo_sped",
+      "file_format": "PDF_Text_Image",
+      "entities_to_extract": [
+        { "field_name": "cnpj", "description": "CNPJ da empresa remetente." },
+        { "field_name": "razao_social", "description": "Razão social da empresa." },
+
+        { "field_name": "periodo_apuracao", "description": "Período de apuração (mês/ano)." },
+        { "field_name": "tipo_arquivo", "description": "Tipo do arquivo do SPED (ex.: EFD ICMS/IPI)." },
+
+        { "field_name": "numero_recibo", "description": "Número do recibo de entrega." },
+        { "field_name": "data_entrega", "description": "Data e hora da entrega/transmissão." },
+        { "field_name": "hash_arquivo", "description": "Hash do arquivo entregue." },
+
+        { "field_name": "status_entrega", "description": "Situação do envio (ex.: Normal)." }
+      ]
+    },
+
+    {
+      "document_type": "IBGE",
+      "target_table": "doc_ibge_cnae",
+      "file_format": "PDF_Text",
+      "entities_to_extract": [
+        { "field_name": "data_emissao", "description": "Data do documento." },
+        { "field_name": "arquivo", "description": "Descrição oficial da tabela CNAE." },
+        { "field_name": "pesquisa", "description": "Tipo de pesquisa realizada (quando aplicável)." },
+        { "field_name": "uf", "description": "Unidade federativa relacionada ao documento." },
+        { "field_name": "ano", "description": "Ano de referência do documento." },
+
+        { "field_name": "cnpj", "description": "CNPJ da empresa listada." },
+        { "field_name": "razao_social", "description": "Razão social da empresa associada." }
+      ]
+    },
+
+    {
+      "document_type": "XML compras e vendas  CTE  SERVIÇOS",
+      "target_table": "xml_cte",
+      "file_format": "XML",
+      "entities_to_extract": [
+        { "field_name": "chave_acesso", "description": "Chave de acesso de 44 dígitos." },
+
+        { "field_name": "data_emissao", "description": "Data de emissão do documento eletrônico." },
+
+        { "field_name": "cnpj_emitente", "description": "CNPJ da transportadora emitente." },
+        { "field_name": "cnpj_remetente", "description": "CNPJ da empresa remetente." },
+        { "field_name": "cnpj_destinatario", "description": "CNPJ do destinatário final." },
+
+        { "field_name": "valor_total_servico", "description": "Valor total do serviço de transporte." },
+
+        { "field_name": "cfop", "description": "Código CFOP da operação de transporte." },
+
+        { "field_name": "municipio_origem", "description": "Município de origem do transporte." },
+        { "field_name": "municipio_destino", "description": "Município de destino do transporte." }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+[build-system]
+requires = ["setuptools>=61", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dataapp-pipeline-g04"
+version = "0.1.0"
+description = "Layered data pipeline for document extraction and ClickHouse loading (G04)"
+requires-python = ">=3.10"
+authors = [
+  { name = "Seu Nome", email = "seu.email@ifquiser.com" }
+]
+
+dependencies = [
+  "minio",
+  "PyMuPDF",
+  "pdf2image",
+  "pytesseract",
+  "python-dotenv",
+  "google-generativeai",
+  "prometheus-client",
+  "SQLAlchemy",
+  "clickhouse-sqlalchemy",
+  "Pillow",
+  "streamlit",
+  "plotly",
+  "clickhouse-connect",
+]
+
+[project.optional-dependencies]
+test = [
+  "pytest>=7.4",
+  "pytest-cov>=4.1",
+]
+
+[project.scripts]
+dataapp-cli = "src.main:main"
+
+[tool.setuptools]
+include-package-data = true
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*"]
+
+[tool.setuptools.package-data]
+"src" = [
+  "plan.json",
+  "prompts/*.md",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests/unit", "tests/integration"]
+markers = [
+  "integration: tests que dependem de serviços externos (MinIO/LLM/DB).",
+]
+addopts = "--cov=src --cov-report=term-missing --cov-fail-under=90 -m 'not integration'"
